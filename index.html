@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ôn tập Phân tích và Quản lý yêu cầu</title>
+  <meta name="description" content="Website ôn tập trắc nghiệm môn Phân tích và Quản lý yêu cầu: ôn tập, thi thử, flashcard, luyện câu sai.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Font hỗ trợ tiếng Việt tốt. Nếu không có mạng, trình duyệt tự dùng font hệ thống. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Đường dẫn TƯƠNG ĐỐI (không có dấu / ở đầu) để chạy đúng trên GitHub Pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== THANH ĐIỀU HƯỚNG ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/">
+        <img src="assets/logo.png" alt="Logo" width="36" height="36">
+        <span class="brand-text">
+          <strong>RE Quiz</strong>
+          <small>Phân tích &amp; Quản lý yêu cầu</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <a href="#/" data-route="">Trang chủ</a>
+        <a href="#/practice" data-route="practice">Ôn tập</a>
+        <a href="#/flashcard" data-route="flashcard">Flashcard</a>
+        <a href="#/exam" data-route="exam">Thi thử</a>
+        <a href="#/wrong" data-route="wrong">Câu hỏi sai <span class="badge" id="wrongBadge" hidden>0</span></a>
+        <a href="#/search" data-route="search">Tìm kiếm</a>
+        <a href="#/stats" data-route="stats">Kết quả học tập</a>
+        <a href="#/data" data-route="data">Dữ liệu</a>
+        <a href="#/guide" data-route="guide">Hướng dẫn</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== NỘI DUNG TRANG (do app.js vẽ ra) ===== -->
+  <main id="app" class="container">
+    <div class="loading">Đang tải dữ liệu câu hỏi…</div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Ôn tập trắc nghiệm môn <strong>Phân tích và Quản lý yêu cầu</strong> · Tiến độ được lưu trên trình duyệt của bạn (LocalStorage).
+    </div>
+  </footer>
+
+  <!-- Hộp thoại xác nhận & thông báo nhỏ -->
+  <div id="modalRoot"></div>
+  <div id="toastRoot" aria-live="polite"></div>
+
+  <!-- ===== SCRIPT (thứ tự quan trọng) ===== -->
+  <script src="data/questions.js"></script>  <!-- Dữ liệu dự phòng khi mở bằng file:// -->
+  <script src="js/storage.js"></script>      <!-- Lưu/đọc LocalStorage -->
+  <script src="js/questions.js"></script>    <!-- Quản lý ngân hàng câu hỏi -->
+  <script src="js/import.js"></script>       <!-- Nhập file JSON/CSV/XLSX/TXT/DOCX -->
+  <script src="js/quiz.js"></script>         <!-- Ôn tập, thi thử, flashcard, câu sai -->
+  <script src="js/app.js"></script>          <!-- Điều hướng & các trang còn lại -->
+</body>
+</html>
